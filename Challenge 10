@@ -1,0 +1,169 @@
+# Challenge #10 — Basic Success Alert Dialog (UI README)
+
+Design a **prominent success alert dialog** that confirms an action was completed.
+Unlike a toast, this dialog **captures attention** and requires the user to acknowledge or dismiss.
+
+**Must include:**  
+1) A success **message**  
+2) A **Cancel** button  
+3) A **Done** (primary) button
+
+---
+
+## 🎯 Goal
+- Clearly confirm success
+- Give the user a clear next step (Done) and a safe exit (Cancel)
+- Maintain accessibility, responsiveness, and consistency
+
+---
+
+## 🔩 Anatomy
+1. **Scrim/Overlay** (dim background)
+2. **Dialog Container** (card)
+3. **Success Icon** (e.g., checkmark in a circle) — optional but recommended
+4. **Title** (short, e.g., “Success”)
+5. **Message** (1–2 lines, action-specific)
+6. **Actions** (Cancel = secondary; Done = primary)
+
+---
+
+## 📐 Key Specs
+
+| Element            | Desktop                                    | Mobile                                     |
+|--------------------|---------------------------------------------|--------------------------------------------|
+| Overlay            | Black @ 40–60%                              | Black @ 40–60%                              |
+| Dialog Width       | Auto; max **560 px**                        | Auto; max **90%** of viewport               |
+| Padding            | **24 px** content; **16–20 px** actions     | **20–24 px** content; **16 px** actions     |
+| Corner Radius      | **16 px**                                   | **16 px**                                   |
+| Title              | **18–20 px / 600–700**                      | **18 px / 600**                             |
+| Body Text          | **14–16 px / 400–500** (max 2–3 lines)      | **14–16 px**                                |
+| Icon Size          | **24–40 px** (left of title or above)       | **24–40 px**                                |
+| Button Height      | **40–44 px**                                | **44–48 px** (touch-friendly)               |
+| Button Order       | **Cancel (secondary)** → **Done (primary)** | Same (stack vertically if space is tight)   |
+| Spacing            | 8pt grid: 8, 12, 16, 24, 32                 | 8pt grid: 8, 12, 16, 24                     |
+
+---
+
+## 🎨 Design Tokens (example)
+- **Surface / Dialog**: `#FFFFFF`
+- **Overlay**: `rgba(2, 6, 23, 0.5)`  (≈ 50%)
+- **Text / Primary**: `#0F172A`
+- **Text / Muted**: `#475569`
+- **Success / Accent**: `#22C55E`
+- **Border (subtle)**: `rgba(15, 23, 42, 0.08)`
+- **Primary Button**: `#2563EB`
+- **Secondary Button**: `#E5E7EB` (text `#0F172A`)
+
+> Ensure text contrast ≥ **4.5:1**.
+
+---
+
+## 🧱 From-Scratch Build in Figma (Step-by-Step)
+
+### 1) File & Frames
+1. Open **Figma** → **New Design File** → Rename: `Challenge-10_Success-Dialog`.
+2. Create frames:
+   - **Desktop**: 1440×900
+   - **Mobile**: 375×812
+3. Set a neutral page background (light gray or white).
+
+### 2) Overlay (Scrim)
+1. On each frame, draw a rectangle the full size of the frame.
+2. Fill: `rgba(2, 6, 23, 0.5)` (50% black).
+3. Lock the overlay layer (so it doesn’t move accidentally).
+
+### 3) Dialog Container
+1. Draw a **Frame** (not a rectangle) to use Auto Layout later.
+2. Fill: white, Corner radius: **16 px**, Stroke: subtle border (optional).
+3. Apply **Drop Shadow**: Y **12**, Blur **32**, Opacity **12–16%**.
+4. Add **Auto Layout (Vertical)**: Padding **24**, Gap **16**.
+
+### 4) Header Row (Icon + Title)
+1. Inside the dialog frame, create a **horizontal** frame (Auto Layout).
+2. Add **success icon** (24–32 px) left — color `#22C55E`.
+3. Add **Title** text: “Success”.
+   - Style: **18–20 px / SemiBold-Bold**, color `#0F172A`.
+4. Set gap between icon and title to **12 px**. Align **center** vertically.
+
+*(Alternate layout: place icon above the title, centered.)*
+
+### 5) Message
+1. Add a text block below header:
+   - Example: “Your settings have been saved successfully.”
+   - Style: **14–16 px / Regular-Medium**, color `#475569`.
+   - Limit to **2–3 lines**. Set width to match dialog.
+
+### 6) Divider (Optional)
+1. Add a subtle divider: `1 px` line, color `rgba(15,23,42,0.08)`.
+
+### 7) Action Row (Buttons)
+1. Add a **horizontal** Auto Layout frame for actions.
+2. Spacing: **12 px** between buttons; padding **16–20 px** (if separate action bar).
+3. **Cancel** button (secondary):
+   - Height: **40–44 px**, min width: **96–120 px**
+   - Background: `#E5E7EB`, Text: `#0F172A`, Radius: **8 px**
+4. **Done** button (primary):
+   - Same size; Background: `#2563EB`, Text: `#FFFFFF`
+5. **Order** (LTR locales): Cancel → Done.  
+   On mobile: stack vertically (Cancel on top, Done below) with **8–12 px** gap.
+
+### 8) Responsive Adjustments
+1. **Desktop**: Max width **560 px**, centered on screen.
+2. **Mobile**: Max width **90%**, ensure **44–48 px** buttons and comfortable spacing.
+3. If message wraps to 2 lines, keep buttons aligned baseline or centered.
+
+### 9) Component & Variants
+1. Select dialog → **Create Component**: `Dialog / Success`.
+2. Add **variants**:
+   - `withIcon` / `noIcon`
+   - `buttonsHorizontal` / `buttonsStacked`
+   - `longMessage` / `shortMessage`
+3. Expose properties: title, message, primaryLabel, secondaryLabel.
+
+### 10) Motion (Optional Prototype)
+1. **Enter**: Fade + scale **98% → 100%**, **200–250 ms**, ease-out.
+2. **Exit**: Fade + scale **100% → 98%**, **150–200 ms**, ease-in.
+3. Overlay fades in/out in sync with dialog.
+
+### 11) Accessibility
+1. Clear visual focus rings on both buttons (2 px outline, brand or system color).
+2. Message is explicit; icon/color are supplementary.
+3. Touch targets ≥ **44×44 px**.
+4. Keep reading order: Title → Message → Actions.
+
+### 12) Examples Page
+Create a small gallery artboard with variations:
+- **Short title + one-line message**
+- **Two-line message**
+- **Buttons stacked (mobile)**
+- **Without icon (strict minimal)**
+
+### 13) Export
+1. Export **desktop** and **mobile** previews (`/preview` folder).
+2. Keep the `.fig` source in `/design`.
+
+---
+
+## ✍️ Microcopy Examples
+- Title: **Success**
+- Body: **“Your settings have been saved.”**
+- Cancel: **“Cancel”**
+- Done: **“Done”** / **“OK”** / **“Continue”** (pick one based on context)
+
+> Avoid jokes or long sentences; keep it crisp.
+
+---
+
+## ✅ QA Checklist
+- [ ] Overlay dims page sufficiently (40–60%).
+- [ ] Dialog centered, max width respected.
+- [ ] Icon and title aligned; good spacing.
+- [ ] Message ≤ 2–3 lines, readable contrast.
+- [ ] Buttons: Cancel (secondary) then Done (primary).
+- [ ] Desktop + Mobile variants completed.
+- [ ] Focus states & touch targets verified.
+- [ ] Exported preview images ready.
+
+---
+
+## 🧭 Suggested Repo Structure
